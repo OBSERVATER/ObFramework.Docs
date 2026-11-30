@@ -19,7 +19,7 @@ From `Framework/`, after the GodotSharp reference resolves:
 dotnet build ../ObFramework.Adapter.Godot/ObFramework.Adapter.Godot.csproj
 ```
 
-Godot and UnrealSharp setup are application-level integrations; `ob init --engine unity` deploys Unity tooling and does not configure this adapter. The current Godot project has a normal project reference to `ObFramework.Generator`; do not infer that this automatically installs all analyzer behavior into a consuming game's compilation. Configure generators explicitly where the game compiles attributed business source.
+Use `ob init --engine godot` to generate a shared business application and an engine-independent .NET test scaffold. The Godot .NET project compiles the shared business files and uses its configured engine adapter and native bindings. See [the business test workflow](../ObFramework.Cli/Commands/Init.md#unrealsharp-and-godot-business-tests).
 
 ## Runtime boundaries
 
