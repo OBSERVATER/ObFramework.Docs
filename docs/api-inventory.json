@@ -1623,7 +1623,7 @@
       {
         "source": "Framework/ThirdParty/VCotainer/Container.cs",
         "module": "ThirdParty/VCotainer",
-        "sha256": "7d4219bc7c15fdc5dceaabb7ca5177c2c5a2fa96e4eefe78eab5a208e27d6320",
+        "sha256": "a4d4f035873be98ed8956cab33c6325cc6e9cac0b0ec7eb8237859a6a83399e7",
         "types": [
           {
             "name": "VContainer.IObjectResolver",
@@ -1680,7 +1680,7 @@
       {
         "source": "Framework/ThirdParty/VCotainer/Diagnostics/DiagnosticsCollector.cs",
         "module": "ThirdParty/VCotainer/Diagnostics",
-        "sha256": "add644c514dded7eec7966fe726a119744a0383378586265d62a1867d047a963",
+        "sha256": "9bd081157f58e0d4745d99d6dc512a98aac2697c02a318cf92211eb68386d58a",
         "types": [
           {
             "name": "VContainer.Diagnostics.DiagnosticsCollector",
@@ -2278,7 +2278,7 @@
       {
         "source": "ObFramework.Adapter.Unity/EditorDeploy/Core/EditorFrameworkNames.cs",
         "module": "EditorDeploy/Core",
-        "sha256": "7ea871df7883f29cba93eb34b2286acd8b580bf3ded016bf5c3f850f076f65ce",
+        "sha256": "7135e9b746f9d31f75075cd45e7f4754a8427b8d17888cb3406ef48e17fdec5f",
         "types": [
           {
             "name": "ObFramework.Editor.Core.EditorFrameworkNames",
@@ -2481,7 +2481,7 @@
       {
         "source": "ObFramework.Adapter.Unity/EditorDeploy/ObfUiRegistryCommands.cs",
         "module": "EditorDeploy",
-        "sha256": "020eeb4c471da1f7b7ae057908d62a421c55ef04621d74e2c524d23515eec5cc",
+        "sha256": "83ccf49235cd0c4588f7018f273db7b2b0b4570d560db582a0c9411a47d55e24",
         "types": []
       },
       {
@@ -2647,7 +2647,7 @@
       {
         "source": "ObFramework.Adapter.Unity/ViewBinding/UnityViewBindings.cs",
         "module": "ViewBinding",
-        "sha256": "92e2ba2579efafc9c14ce6461b24772bc722cd2a251b1a64fa6b02506826455f",
+        "sha256": "bb21c01ae1fd40cf8261aee6ffe616526cd64293282c42623068c0817b0c202b",
         "types": []
       },
       {
@@ -2810,7 +2810,7 @@
       {
         "source": "ObFramework.Adapter.UnrealSharp/Core/AGameLauncher.cs",
         "module": "Core",
-        "sha256": "4629e29e88cfbf7c7e167f6c27b767a15662975ceac12c2c703fdae4e0e2abd0",
+        "sha256": "1e86a1466e7e755e247198df7c219ded1ea533609b0d7fd3853e430ba905dd45",
         "types": [
           {
             "name": "ObFramework.Adapter.UnrealSharp.Core.AGameLauncher",
@@ -2821,11 +2821,11 @@
       {
         "source": "ObFramework.Adapter.UnrealSharp/Core/UObFrameworkSubsystem.cs",
         "module": "Core",
-        "sha256": "bdeab8d7a99eeef687aa5c8eb28f2651c6b142840ba789b9d032bafe4d7a8234",
+        "sha256": "72ddc03c59e5507c88bc5c4b28a00a2f219b58129de4ba880465ad6bc9b000b0",
         "types": [
           {
             "name": "ObFramework.Adapter.UnrealSharp.Core.UObFrameworkSubsystem",
-            "line": 9
+            "line": 13
           }
         ]
       },
@@ -2889,13 +2889,24 @@
         ]
       },
       {
+        "source": "ObFramework.Adapter.UnrealSharp/UI/UObFrameworkLocalPlayerSubsystem.cs",
+        "module": "UI",
+        "sha256": "3440753b02517f6f44a7a2580380319dfb3be4771966e436cf513cd0bda97bcc",
+        "types": [
+          {
+            "name": "ObFramework.Adapter.UnrealSharp.UI.UObFrameworkLocalPlayerSubsystem",
+            "line": 7
+          }
+        ]
+      },
+      {
         "source": "ObFramework.Adapter.UnrealSharp/UI/UnrealUIAdapter.cs",
         "module": "UI",
-        "sha256": "312da01ca3db249b4c52416d0fd4ac22b8c559242094f97e4bc9e3b9fe6aa4c0",
+        "sha256": "b07e7279b760ca582087dd302a2911456860c340e1dc23571efe5b942d41eb51",
         "types": [
           {
             "name": "ObFramework.Adapter.UnrealSharp.UI.UnrealUIAdapter",
-            "line": 40
+            "line": 41
           }
         ]
       }
@@ -3125,27 +3136,33 @@
         "types": []
       },
       {
+        "source": "ObFramework.Cli/Commands/Init/GodotTestInitStep.cs",
+        "module": "Commands/Init",
+        "sha256": "2ae1e45c86768e568f646555c693f4b9449e23ccc3da1d89cf2950eb30269f11",
+        "types": []
+      },
+      {
         "source": "ObFramework.Cli/Commands/Init/InitCliModule.cs",
         "module": "Commands/Init",
-        "sha256": "62b839bc3efdcb83e4fe2b2f4b69e83687192561b8c1e30963f3a15d3775e4f1",
+        "sha256": "8d3bc93c2200e1a644bccdcb977ead539fd97a6c3f310864c3aaf0ffb437ecb2",
         "types": []
       },
       {
         "source": "ObFramework.Cli/Commands/Init/InitCommand.cs",
         "module": "Commands/Init",
-        "sha256": "798e25bafb58363528c7f8bfbf019fc485b16ae1f850930e887d45b4f6b6aa09",
+        "sha256": "e918a380e2adff40688db453d503d559daf17ac81effb87488b0db5783ff6c66",
         "types": []
       },
       {
         "source": "ObFramework.Cli/Commands/Init/InitContext.cs",
         "module": "Commands/Init",
-        "sha256": "7ca82237c31f8ffa8bbd0df0c2592584ab487d54c0f57653cbda441a43a42088",
+        "sha256": "10e773c91aa6f4b5e22f1754ec6cbf6eaebf0ba4d220838fc770fe696479ba20",
         "types": []
       },
       {
         "source": "ObFramework.Cli/Commands/Init/InitWizard.cs",
         "module": "Commands/Init",
-        "sha256": "04ca385de79ba7ffd1e9719f1b45f5695e8b564de35b1a10467cb7c1aab5ebad",
+        "sha256": "051dc15c91c546cdc599d2e3291e4b0e300ea91ed0d6628d88e4bbb31895bb55",
         "types": []
       },
       {
@@ -3158,6 +3175,12 @@
         "source": "ObFramework.Cli/Commands/Init/LubanReleaseInstaller.cs",
         "module": "Commands/Init",
         "sha256": "b010bf7b4b1c51df3144e625c775fca6e3169cf6a8343cbc13c187e93acd5723",
+        "types": []
+      },
+      {
+        "source": "ObFramework.Cli/Commands/Init/ManagedTestScaffold.cs",
+        "module": "Commands/Init",
+        "sha256": "c120038d546022fae2832bb5e955dec0248fca1995ed720f107e7157cf5a7834",
         "types": []
       },
       {
@@ -3176,6 +3199,18 @@
         "source": "ObFramework.Cli/Commands/Init/UnityPackagesInitStep.cs",
         "module": "Commands/Init",
         "sha256": "f7a19cc83917458843808b23d542613d86af2f8a38d649ff044fc949e798657d",
+        "types": []
+      },
+      {
+        "source": "ObFramework.Cli/Commands/Init/UnrealGameProject.cs",
+        "module": "Commands/Init",
+        "sha256": "03b6ecf14fd190b8b96d4b3fb60ecf75d056a8e37dbeb34a0d4ebd5e4bbd5221",
+        "types": []
+      },
+      {
+        "source": "ObFramework.Cli/Commands/Init/UnrealInitStep.cs",
+        "module": "Commands/Init",
+        "sha256": "96fb839eed0e1b09fc86856a47612cf3494c9032b9334e44bf0f060860f3fdde",
         "types": []
       },
       {
@@ -3554,7 +3589,7 @@
       {
         "source": "ObFramework.Adapter.Unity/EditorDeploy/Core/EditorFrameworkNames.cs",
         "module": "",
-        "sha256": "7ea871df7883f29cba93eb34b2286acd8b580bf3ded016bf5c3f850f076f65ce",
+        "sha256": "7135e9b746f9d31f75075cd45e7f4754a8427b8d17888cb3406ef48e17fdec5f",
         "types": [
           {
             "name": "ObFramework.Editor.Core.EditorFrameworkNames",
@@ -3804,13 +3839,13 @@
       {
         "source": "ObFramework.Generator.Unity/UIBindingSupport.cs",
         "module": "",
-        "sha256": "9430854539ab52bf3679cd754546a1515c3766f403182882f92d66dc26d00ad9",
+        "sha256": "646f71a468895eeb7977da1c8d57652b272c11cfa8b056e59d653651e2ed4ad2",
         "types": []
       },
       {
         "source": "ObFramework.Generator.Unity/ViewBindingGenerator.cs",
         "module": "",
-        "sha256": "086aba1145b783389f08ed679e7235f7d958b0156f114f51970eb1f22a6f4800",
+        "sha256": "a46f3feda2de2c45661b719ba1a61076255e04c1c6f068057e38ecd908f94c08",
         "types": [
           {
             "name": "ObFramework.Generator.Unity.ViewBindingGenerator",

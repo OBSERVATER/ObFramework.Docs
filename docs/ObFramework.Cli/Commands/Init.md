@@ -1,12 +1,13 @@
 # Initialization
 
-`ob init` prepares `setup.json` first. For Unity, it installs packages and integrations, prepares the business test scaffold, creates the launcher and UI root assets, and deploys Editor tools. It installs Luban last. Initialization is incremental and can be retried after fixing an error. Earlier configuration or package writes can remain when a later step fails.
+`ob init` prepares `setup.json` first. It generates engine-independent business tests for Unity, UnrealSharp and Godot. Unity initialization installs packages and integrations, creates the launcher and UI root assets, and deploys Editor tools. UnrealSharp initialization installs the adapter package and prepares the managed launch project. It installs Luban last. Initialization is incremental and can be retried after fixing an error. Earlier configuration or package writes can remain when a later step fails.
 
 ## Options
 
 ```text
 ob init [--root <DIR>] [--engine <ENGINE>]
         [--resources <BACKEND>] [--package-version <VERSION>] [--source <FEED>]
+        [--unreal-engine <DIR>] [--unreal-csproj <FILE>]
         [--skip-packages] [--skip-download] [--gas] [--non-interactive]
 ```
 
@@ -14,12 +15,14 @@ ob init [--root <DIR>] [--engine <ENGINE>]
 |---|---|
 | `--root` | Defaults to the current directory; converted to an absolute path. |
 | `--engine` | `auto` by default; accepts `unity`, `godot`, `unreal`, or `unrealsharp`. |
-| `--package-version` | Selects matching `ObFramework` and `ObFramework.Adapter.Unity` versions; defaults to the CLI informational version without build metadata. |
+| `--package-version` | Selects the adapter package version. A new installation defaults to the CLI informational version without build metadata. UnrealSharp initialization preserves an existing package reference unless this option is supplied. |
 | `--source` | Additional NuGet feed. Relative filesystem paths are resolved against the working directory. |
-| `--skip-packages` | Skips framework NuGet restoration. With Addressables selected, UPM configuration and integration source deployment still run. |
+| `--skip-packages` | Skips framework NuGet installation. The business test scaffold is still generated. With Unity Addressables selected, UPM configuration and integration source deployment still run. |
 | `--skip-download` | Skips Luban installation; other steps still run. A network failure during the Luban download also lets initialization continue and records the skip. |
 | `--gas` | Creates the Luban GAS starter workbooks and schema. Existing workbooks are preserved. |
 | `--resources` | Unity resource backend, either `addressables` or `custom`. |
+| `--unreal-engine` | Unreal Engine installation directory used to locate AutomationTool. |
+| `--unreal-csproj` | Selects the game `.csproj` when several eligible projects exist in the UnrealSharp script directory. |
 | `--non-interactive` | Requires `--root`. Omitting `--engine` selects `auto` for that root. Uses defaults for other omitted options. |
 
 On a terminal, init asks for the project root, engine, applicable Unity resource and package settings, Luban installation (default yes), GAS starter (default no), and optional Luban schema and output paths. Explicit options resolve their respective choices. Redirected stdin uses defaults. To initialize an automated project with the starter:
@@ -32,7 +35,30 @@ ob table generate
 
 The starter lives beside the configured Luban schema under `GAS/`. A new project uses the starter schema as its primary schema. An existing primary schema continues to run alongside it. See [GAS workbooks and generated files](Table.md#gas-excel-starter).
 
-Auto detection looks first for Unity `Assets/` plus `ProjectSettings/`, then `project.godot`, then a `*.uproject`. An unrecognized directory uses the engine-neutral setup/Luban path. Selecting an engine explicitly validates its project marker. Godot/Unreal initialization currently does not install engine adapter packages or deploy their Editor integrations.
+Auto detection looks first for Unity `Assets/` plus `ProjectSettings/`, then `project.godot`, then a `*.uproject`. An unrecognized directory uses the engine-neutral setup/Luban path. Selecting an engine explicitly validates its project marker.
+
+## UnrealSharp prerequisites and installed files
+
+Use the Unreal Engine 5.8 project and UnrealSharp build supported by the adapter package. Install and build UnrealSharp in the game's `Plugins/UnrealSharp` directory first, and install the .NET 10 SDK. Run initialization before opening Unreal Editor so a cold start can pick up the new assembly.
+
+```powershell
+ob init --engine unreal --root "D:/Games/MyGame"
+```
+
+Initialization selects the managed game project in the plugin's script directory. If none exists, UnrealSharp's `GenerateProject` AutomationTool command creates a project named `Managed<UnrealProjectName>`. Init adds `ObFramework.Adapter.UnrealSharp` as a `PackageReference` and invokes UnrealSharp's managed build to produce `Binaries/Managed/net10.0` and its load-order files. The package supplies the adapter assembly, the Roslyn analyzer and the separate adapter load order. Re-running init preserves the existing launcher source. For a local package feed, supply `--source <FEED>` and `--package-version <VERSION>`.
+
+In Unreal Editor, place the generated `AObFrameworkLauncher` actor in the startup map. Use [the UnrealSharp guide](../../ObFramework.Adapter.UnrealSharp/README.md) to compose game plugins and author the UMG assets.
+
+## UnrealSharp and Godot business tests
+
+Both initializers create `Tests/Game.Core/Game.Core.csproj` and `Tests/Game.Core.Tests/Game.Core.Tests.csproj`. From the game root, use the .NET 8 SDK to run the test command printed by `ob init`.
+
+`Game.Core` compiles the same business source files with the engine-neutral runtime and common ObFramework source generator. The generated `GameApplicationTests.cs` starts the application, checks its Architecture, and shuts it down. Keep engine types and frame drivers outside the shared business source directory.
+
+- UnrealSharp writes `ObFrameworkCore/` beside the managed game `.csproj`. The generated launcher creates that `GameApplication` and supplies the engine clock. Re-running init upgrades the original stock launcher to the shared layout. If you already customized the launcher, use the shared `ObFrameworkGame.GameApplication` in its factory when integrating the generated business source.
+- Godot writes `ObFrameworkCore/` at the project root. For an existing Godot .NET project, init excludes the generated test sources and build products from the game compilation and supplies the common runtime and analyzer when needed. If you create the Godot C# project later, run init again to connect it. Its launcher can create the shared `ObFrameworkGame.GameApplication` and supply the engine plugins.
+
+`Tests/ObFramework.Managed.props` records the runtime version and any additional feed selected during initialization. The first test run restores the project dependencies. Re-running init preserves business source, test source and project edits.
 
 ## Unity prerequisites and installed files
 

@@ -9,17 +9,35 @@ UnrealSharp application hosting, frame dispatch, UObject resources and paired UM
 | Load UObject assets or raw files | [Resource](Resource/README.md) |
 | Inspect declared APIs | [Generated API reference](api/README.md) |
 
-## Build/integration prerequisites
+## Install in an Unreal project
 
-[The project file](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/ObFramework.Adapter.UnrealSharp/ObFramework.Adapter.UnrealSharp.csproj) contains machine-specific assembly/analyzer references under an `Unreal Projects/ObFramework_example/Plugins/UnrealSharp/Binaries/Managed` installation. A portable build requires matching UnrealSharp binaries and reference paths configured for the consuming Unreal project. The project references `.NET 10` runtime assemblies and `.NET Standard 2.0` analyzer assemblies; do not substitute arbitrary versions without rebuilding/import testing.
+Use the UE 5.8 project and UnrealSharp build supported by the adapter package. Build the plugin under `Plugins/UnrealSharp` and install the .NET 10 SDK. Run `ob init --engine unreal --root <PROJECT>` to install the package and create an editable launcher. See [the CLI guide](../ObFramework.Cli/Commands/Init.md#unrealsharp-prerequisites-and-installed-files) for source and version options.
 
-From `Framework/`, after those paths resolve:
+The package supplies the adapter assembly and the common `ObFramework.Generator` Roslyn analyzer. UnrealSharp loads the adapter using `ObFramework.LoadOrder.json` from the managed output before loading the game assembly. The project's UnrealSharp plugin supplies Unreal reflection and glue generation.
+
+Initialization also creates the shared business application and an engine-independent .NET test scaffold. See [the business test workflow](../ObFramework.Cli/Commands/Init.md#unrealsharp-and-godot-business-tests).
+
+## Build against UnrealSharp
+
+From `Framework/`, point `UnrealSharpPluginDir` at a built plugin for the target engine project:
 
 ```powershell
-dotnet build ../ObFramework.Adapter.UnrealSharp/ObFramework.Adapter.UnrealSharp.csproj
+dotnet build ../ObFramework.Adapter.UnrealSharp/ObFramework.Adapter.UnrealSharp.csproj `
+  -p:UnrealSharpPluginDir="D:/Games/MyGame/Plugins/UnrealSharp"
 ```
 
-`ob init --engine unity` configures Unity, not UnrealSharp. Native reflection/glue generators, UClass registration, widget assets and packaged content remain responsibilities of the Unreal integration. The normal project reference to `ObFramework.Generator` does not by itself prove that attributed game source is compiled with every framework analyzer; configure that in the game build where required.
+Pack the runtime, adapter and CLI with one version to try the integration from a local feed. From `Framework/`:
+
+```powershell
+$version = "0.1.0-preview.1"
+$feed = "D:/LocalFeed"
+dotnet pack ObFramework.csproj -c Release -p:Version=$version -o $feed
+dotnet pack ../ObFramework.Adapter.UnrealSharp/ObFramework.Adapter.UnrealSharp.csproj -c Release `
+  -p:Version=$version -p:UnrealSharpPluginDir="D:/Games/MyGame/Plugins/UnrealSharp" -o $feed
+dotnet pack ../ObFramework.Cli/ObFramework.Cli.csproj -c Release -p:Version=$version -o $feed
+```
+
+The adapter package includes an exact dependency on the same `ObFramework` version. Use a package built against the UnrealSharp generation in your target project.
 
 ## Runtime model
 

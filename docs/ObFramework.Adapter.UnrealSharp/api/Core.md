@@ -4,11 +4,11 @@
 
 ## Core/AGameLauncher.cs
 
-[Source](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/ObFramework.Adapter.UnrealSharp/Core/AGameLauncher.cs)
+`ObFramework.Adapter.UnrealSharp/Core/AGameLauncher.cs` (source checkout)
 
 ### ObFramework.Adapter.UnrealSharp.Core.AGameLauncher
 
-Declared at [line 8](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/ObFramework.Adapter.UnrealSharp/Core/AGameLauncher.cs#L8).
+Declared at `ObFramework.Adapter.UnrealSharp/Core/AGameLauncher.cs:8` (source checkout).
 
 ```csharp
 [UClass(ClassFlags.Abstract)] public partial class AGameLauncher : AActor
@@ -18,11 +18,11 @@ Declared at [line 8](https://github.com/OBSERVATER/ObFramework/blob/5471678c6942
 
 ## Core/UObFrameworkSubsystem.cs
 
-[Source](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/ObFramework.Adapter.UnrealSharp/Core/UObFrameworkSubsystem.cs)
+`ObFramework.Adapter.UnrealSharp/Core/UObFrameworkSubsystem.cs` (source checkout)
 
 ### ObFramework.Adapter.UnrealSharp.Core.UObFrameworkSubsystem
 
-Declared at [line 9](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/ObFramework.Adapter.UnrealSharp/Core/UObFrameworkSubsystem.cs#L9).
+Declared at `ObFramework.Adapter.UnrealSharp/Core/UObFrameworkSubsystem.cs:13` (source checkout).
 
 ```csharp
 [UClass] public partial class UObFrameworkSubsystem : UCSGameInstanceSubsystem, IFrameLoopDriver

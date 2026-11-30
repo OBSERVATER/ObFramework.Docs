@@ -6,11 +6,11 @@
 
 Create the UMG widget class at `/Game/UI/WBP_ObUIRoot.WBP_ObUIRoot_C`. Its widget tree must contain CanvasPanels named exactly `Scene`, `Common` and `Popup`. `UIRoot` resolves them by name and fails if any are absent. `EUILevel.Overlay` maps to the native `Popup` panel.
 
-The adapter requires a live owning `APlayerController`. Its `InitAsync` asynchronously loads this root class, creates the widget, keeps a `TStrongObjectPtr` and adds it to the owning player's screen. Init must finish before opening a window.
+The adapter requires a live local `APlayerController`. Its `InitAsync` asynchronously loads this root class, creates the widget, keeps a `TStrongObjectPtr` and adds it to the owning local player's viewport. Init must finish before opening a window. The application retains this `UIRoot` and its open or cached Widget/View pairs when the same local player changes maps. Avoid retaining references to Actors owned by the previous world in those windows.
 
 ## Plugin composition
 
-This is a `CreatePlugins()` excerpt. `owningPlayerController` is a live application-owned Unreal controller. `ShopView`/`ShopWindow` are the application's business/native types:
+This is a `CreatePlugins()` excerpt. `owningPlayerController` is the live local Unreal controller. `ShopView` and `UShopWindow` are the application's business and native types:
 
 ```csharp
 using System.Threading.Tasks;
@@ -18,7 +18,7 @@ using ObFramework.Adapter.UnrealSharp.UI;
 using ObFramework.Integrated.UI;
 
 var adapter = new UnrealUIAdapter(owningPlayerController);
-adapter.Register<ShopView, ShopWindow>(
+adapter.Register<ShopView, UShopWindow>(
     "/Game/UI/ShopView.ShopView_C",
     architecture => new ShopView());
 
@@ -42,18 +42,19 @@ using ObFramework.Adapter.UnrealSharp.UI;
 using ObFramework.Core;
 using ObFramework.Integrated.UI;
 using UnrealSharp.Attributes;
+using UnrealSharp.UMG;
 
 public sealed class ShopView : AUIView { }
 
 [UClass]
-public partial class ShopWindow : AUIWindow
+public partial class UShopWindow : UUserWidget, IUIWindow
 {
-    public override IArchitecture GetArchitecture() => GameArchitecture.Interface;
-    public override EUILevel Level => EUILevel.Common;
+    public IArchitecture GetArchitecture() => GameArchitecture.Interface;
+    public EUILevel Level => EUILevel.Common;
 }
 ```
 
-The loaded widget class must be compatible with `ShopWindow`. Creating these declarations does not create the UMG asset or its native event wiring. With no generated UnrealSharp control-binding layer in this project, implement the application's rendering/subscription code explicitly.
+Derive the widget Blueprint from `UShopWindow`. Create its UMG asset and wire the application's rendering and native subscriptions explicitly.
 
 ## Pair construction and ownership
 

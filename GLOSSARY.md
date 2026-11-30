@@ -15,6 +15,11 @@ A set of runtime, CLI and Unity adapter packages built from the same source revi
 **Release request**
 A maintainer's declaration of the exact version to publish from a specific source revision.
 
+## UI
+
+**UI root**
+The shared hierarchy for application-owned windows. It belongs to the running game application and persists across scene or map changes.
+
 ## Unity startup
 
 **Game launcher**

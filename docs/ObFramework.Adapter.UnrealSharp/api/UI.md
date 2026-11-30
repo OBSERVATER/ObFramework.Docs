@@ -33,13 +33,26 @@ public sealed class UIRoot
     public UIRoot(UUserWidget widget);
 ```
 
+## UI/UObFrameworkLocalPlayerSubsystem.cs
+
+`ObFramework.Adapter.UnrealSharp/UI/UObFrameworkLocalPlayerSubsystem.cs` (source checkout)
+
+### ObFramework.Adapter.UnrealSharp.UI.UObFrameworkLocalPlayerSubsystem
+
+Declared at `ObFramework.Adapter.UnrealSharp/UI/UObFrameworkLocalPlayerSubsystem.cs:7` (source checkout).
+
+```csharp
+[UClass] public partial class UObFrameworkLocalPlayerSubsystem : UCSLocalPlayerSubsystem
+    public override bool PlayerControllerChanged(APlayerController newPlayerController);
+```
+
 ## UI/UnrealUIAdapter.cs
 
-[Source](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/ObFramework.Adapter.UnrealSharp/UI/UnrealUIAdapter.cs)
+`ObFramework.Adapter.UnrealSharp/UI/UnrealUIAdapter.cs` (source checkout)
 
 ### ObFramework.Adapter.UnrealSharp.UI.UnrealUIAdapter
 
-Declared at [line 40](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/ObFramework.Adapter.UnrealSharp/UI/UnrealUIAdapter.cs#L40).
+Declared at `ObFramework.Adapter.UnrealSharp/UI/UnrealUIAdapter.cs:41` (source checkout).
 
 ```csharp
 public class UnrealUIAdapter : IUIAdapter

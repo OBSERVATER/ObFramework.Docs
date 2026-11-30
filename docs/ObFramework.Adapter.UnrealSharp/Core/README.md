@@ -44,7 +44,7 @@ public sealed class GameArchitecture : AArchitecture<GameArchitecture>
 }
 ```
 
-The subsystem starts at most one application and cannot restart after stop. A second launcher/start request is rejected; account for that when levels contain Bootstrap actors. `Application` is available after construction/start has been accepted; its Architecture is available only after application initialization.
+The game instance subsystem starts one application on its engine tick. Keep one Bootstrap launcher in the startup map. The process runs one ObFramework application at a time. A new PIE session waits for an earlier session's in-progress cleanup before it creates an application. `Application` is available after construction, and its Architecture is available after initialization.
 
 ## Native frame phases
 
@@ -54,7 +54,7 @@ The clock's logical interval is separately configured by `ClockPlugin`. The exam
 
 ## Shutdown
 
-For an application-controlled exit, obtain the subsystem through the owning Unreal object and **await `StopAsync()` before removing dependencies or exiting**. It marks the subsystem closed immediately and delegates to the application's shared shutdown task, suppressing further frame dispatch.
+Call `PluginApplication.RequestExit()` to end the running game session. The subsystem stops frame dispatch, waits for application cleanup and then requests the end of PIE or the exit of the standalone game. From Unreal code, use `UObFrameworkSubsystem.StopAsync()` to stop the framework application independently of ending the session. Await it before releasing dependencies needed by cleanup.
 
 `Deinitialize()` disables ticking and begins observed async cleanup, then calls base deinitialization. This native teardown callback does not synchronously await the cleanup task. Use an explicit awaited stop when work/resources must drain before GameInstance destruction. Put game cleanup in `PluginApplication.StopGameAsync()` and external adapter cleanup in `ReleaseAdapters()` with their actual ownership boundaries.
 
