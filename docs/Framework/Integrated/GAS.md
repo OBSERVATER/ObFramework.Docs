@@ -53,7 +53,13 @@ finally
 }
 ```
 
-Register each actor's initial values using the generated keys. Passing those keys to the plugin lets it resolve attribute names when loading the effect definitions. An actor with insufficient Mana fails the starter attack's commit cost. Check the activation result before reporting a successful cast.
+Register each actor's initial values using the generated float keys. Passing those keys to the plugin lets it resolve attribute names when loading the effect definitions. An actor with insufficient Mana fails the starter attack's commit cost. `TryActivateAbility` reports whether activation started. Active effects expose their integer stack count through `ActiveEffect.Stacks`.
+
+## Share project validation with the CLI
+
+Implement `IGASConfigRegistrar` in an engine-independent assembly. Call `gas.RegisterConfiguration(new ProjectGasRegistrar())` before starting the host, and [point the CLI at the built assembly](../../ObFramework.Cli/Commands/Table.md#project-gas-validation). Register the project's existing component factories on the supplied `GASConfigLibrary`. Both entry points call each component's `AEffectComponent.Validate` while building the effect. Use `RegisterValidator` for rules involving several components or a binding between tables.
+
+For component-local errors, an `ArgumentException` parameter name identifies the offending field. For cross-row rules, throw a `GASConfigException` with the table, row ID, field and reason. Set `componentIndex` to the zero-based index inside the parent effect when the offending record is a component.
 
 ## Ticks, cues and actor lifetime
 

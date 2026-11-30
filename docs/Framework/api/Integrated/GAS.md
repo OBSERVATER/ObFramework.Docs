@@ -42,6 +42,7 @@ public sealed class GASPlugin : IPlugin, ILogicTickable
     public Effect GetEffect(int id);
     public Ability GetAbility(int id);
     public AttributeKey<float> GetAttribute(string name);
+    public void RegisterConfiguration(IGASConfigRegistrar registrar);
     public void RegisterComponent(string type, Func<JObject, AEffectComponent> factory);
     public void RegisterBehavior(string type, GASConfigLibrary.BehaviorBuilder builder);
 ```

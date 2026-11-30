@@ -44,13 +44,42 @@ public sealed class EffectConfig : IConfig
     [JsonProperty(Required = Required.Always)] public JObject[] Components { get; set; };
 ```
 
+## Integrated/GAS/Config/GASConfigException.cs
+
+`Framework/Integrated/GAS/Config/GASConfigException.cs` (source checkout)
+
+### ObFramework.Integrated.GAS.Config.GASConfigTable
+
+Declared at `Framework/Integrated/GAS/Config/GASConfigException.cs:5` (source checkout).
+
+```csharp
+public enum GASConfigTable
+    Effect,
+    Component,
+    Ability,
+```
+
+### ObFramework.Integrated.GAS.Config.GASConfigException
+
+Declared at `Framework/Integrated/GAS/Config/GASConfigException.cs:12` (source checkout).
+
+```csharp
+public sealed class GASConfigException : Exception
+    public GASConfigTable Table { get; }
+    public int Id { get; }
+    public string Field { get; }
+    public string Reason { get; }
+    public int? ComponentIndex { get; }
+    public GASConfigException(GASConfigTable table, int id, string field, string reason, int? componentIndex = null, Exception? innerException = null);
+```
+
 ## Integrated/GAS/Config/GASConfigLibrary.cs
 
 `Framework/Integrated/GAS/Config/GASConfigLibrary.cs` (source checkout)
 
 ### ObFramework.Integrated.GAS.Config.GASConfigLibrary
 
-Declared at `Framework/Integrated/GAS/Config/GASConfigLibrary.cs:15` (source checkout).
+Declared at `Framework/Integrated/GAS/Config/GASConfigLibrary.cs:17` (source checkout).
 
 ```csharp
 public sealed class GASConfigLibrary
@@ -59,6 +88,7 @@ public sealed class GASConfigLibrary
     public AttributeKey<float> GetAttribute(string name);
     public void RegisterComponent(string type, Func<JObject, AEffectComponent> factory);
     public void RegisterBehavior(string type, BehaviorBuilder builder);
+    public void RegisterValidator(Action<IReadOnlyDictionary<int, EffectConfig>, IReadOnlyDictionary<int, AbilityConfig>> validator);
     public void Load(IEnumerable<EffectConfig> effects, IEnumerable<AbilityConfig> abilities);
     public Effect GetEffect(int id);
     public Ability GetAbility(int id);
@@ -66,8 +96,21 @@ public sealed class GASConfigLibrary
 
 ### ObFramework.Integrated.GAS.Config.GASConfigLibrary.BehaviorBuilder
 
-Declared at `Framework/Integrated/GAS/Config/GASConfigLibrary.cs:17` (source checkout).
+Declared at `Framework/Integrated/GAS/Config/GASConfigLibrary.cs:19` (source checkout).
 
 ```csharp
 public delegate Func<AAbilityBehaviour> BehaviorBuilder(JObject parameters, Func<int, Effect> getEffect);
+```
+
+## Integrated/GAS/Config/IGASConfigRegistrar.cs
+
+`Framework/Integrated/GAS/Config/IGASConfigRegistrar.cs` (source checkout)
+
+### ObFramework.Integrated.GAS.Config.IGASConfigRegistrar
+
+Declared at `Framework/Integrated/GAS/Config/IGASConfigRegistrar.cs:4` (source checkout).
+
+```csharp
+public interface IGASConfigRegistrar
+    void Register(GASConfigLibrary library);
 ```

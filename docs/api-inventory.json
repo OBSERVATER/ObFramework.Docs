@@ -609,7 +609,7 @@
       {
         "source": "Framework/Integrated/GAS/Attributes/Core/Attribute.cs",
         "module": "Integrated/GAS/Attributes/Core",
-        "sha256": "63af25b80e469a3cb04b5a008b204f3283b59ea52b63b2a4c248c6a377b5e67f",
+        "sha256": "16f7d3f80128966b28337cffbb3ee07e14af0f958df953877dd11e2499766cf0",
         "types": [
           {
             "name": "ObFramework.Integrated.GAS.Attributes.Core.IAttribute\u003CT\u003E",
@@ -650,7 +650,7 @@
       {
         "source": "Framework/Integrated/GAS/Attributes/Core/FormulaDouble.cs",
         "module": "Integrated/GAS/Attributes/Core",
-        "sha256": "405900ae00d2eb0e4e78322b74f95cd0baa9880b6cad3e61b735ead1515db8d8",
+        "sha256": "9ed4382982ea6a97df1131e402b64203be45660cd2fe476f635078028d7ae0ae",
         "types": [
           {
             "name": "ObFramework.Integrated.GAS.Attributes.Core.FormulaDouble",
@@ -661,7 +661,7 @@
       {
         "source": "Framework/Integrated/GAS/Attributes/Core/FormulaFloat.cs",
         "module": "Integrated/GAS/Attributes/Core",
-        "sha256": "7a7641af97333aeded7ac3e586ee0c7a206d15b680d7a76448499042ac329f4f",
+        "sha256": "aead04b8087ac9f37df8bdd87fef0b71a042b330940128339502c32f84cc5695",
         "types": [
           {
             "name": "ObFramework.Integrated.GAS.Attributes.Core.FormulaFloat",
@@ -672,19 +672,19 @@
       {
         "source": "Framework/Integrated/GAS/Attributes/Core/Instruction.cs",
         "module": "Integrated/GAS/Attributes/Core",
-        "sha256": "0035b0b0a4324ed52dfab19f3cf3d932ea04dcf3b0eae4923ee0e5e318b703f0",
+        "sha256": "62947bc564357ba13cb3aee1e3a2b5969a68c8091ab6acad978b1ebc73dccb20",
         "types": []
       },
       {
         "source": "Framework/Integrated/GAS/Attributes/Creational/FormulaBuilderData.cs",
         "module": "Integrated/GAS/Attributes/Creational",
-        "sha256": "728c27b38f19a65df56a5578ff3fbf6b4e1b2791df30a2aea356e2d228a2ce4e",
+        "sha256": "a935e17783926041520bc0d9bc6ae737c0847c99b5470a1480d65c7e164b6fc3",
         "types": []
       },
       {
         "source": "Framework/Integrated/GAS/Attributes/Creational/FormulaBuilderDouble.cs",
         "module": "Integrated/GAS/Attributes/Creational",
-        "sha256": "a7aa9b1699429ff2f09521890108bb98c5ae09d8921008cbc11d101cd48a4b1e",
+        "sha256": "5d11c49723668002e930e11cd85bf2326a0abb957b0358da2a347e69788eccb5",
         "types": [
           {
             "name": "ObFramework.Integrated.GAS.Attributes.Creational.FormulaBuilderDouble",
@@ -695,7 +695,7 @@
       {
         "source": "Framework/Integrated/GAS/Attributes/Creational/FormulaBuilderFloat.cs",
         "module": "Integrated/GAS/Attributes/Creational",
-        "sha256": "b93c794db86ada7296dfa2013c4320b9416cf9dc7e4aef5c395f0d718fdf9b31",
+        "sha256": "221bb6eabf0898774877cd8b0eee51211607bdd4365f5e45e92d8f3baed9270f",
         "types": [
           {
             "name": "ObFramework.Integrated.GAS.Attributes.Creational.FormulaBuilderFloat",
@@ -706,7 +706,7 @@
       {
         "source": "Framework/Integrated/GAS/Attributes/Creational/FormulaPresets.cs",
         "module": "Integrated/GAS/Attributes/Creational",
-        "sha256": "69d1b337c0cd90f2bbd983a70af1112a354d8ead0f55bb4c92036760a6cb7d17",
+        "sha256": "9ecded3cafda9bddd4fc3eeb0eeadb0caa1560f6b62c23308ec232bc802ca48c",
         "types": [
           {
             "name": "ObFramework.Integrated.GAS.Attributes.Creational.FormulaPresets",
@@ -725,7 +725,7 @@
       {
         "source": "Framework/Integrated/GAS/Attributes/Creational/Formulas.cs",
         "module": "Integrated/GAS/Attributes/Creational",
-        "sha256": "3feec53454c44572a16b6cc1da05daec879c0d73dedf93f262d480bd7d645722",
+        "sha256": "49806bfb8a31803df81478b47ccf36a0fef4ed7adc92c3cdddff577084a46ce6",
         "types": [
           {
             "name": "ObFramework.Integrated.GAS.Attributes.Creational.Formulas",
@@ -736,7 +736,7 @@
       {
         "source": "Framework/Integrated/GAS/Attributes/Gameplay.Attributes.Contract.cs",
         "module": "Integrated/GAS/Attributes",
-        "sha256": "5725259b9cbc375a37cc871b8f40d5c57ab38a92f6362332c6a12253ed3ce7ff",
+        "sha256": "653a702f00d439b1c7407d088eb6bb9c5dd8792206556ef1995a1a94ceaac784",
         "types": [
           {
             "name": "ObFramework.Integrated.GAS.Attributes.OpCode",
@@ -771,24 +771,50 @@
         ]
       },
       {
+        "source": "Framework/Integrated/GAS/Config/GASConfigException.cs",
+        "module": "Integrated/GAS/Config",
+        "sha256": "59a1c6fc320d0e90566c335bca967973a000dd44bc133a9cbdf9b69f73d9b0aa",
+        "types": [
+          {
+            "name": "ObFramework.Integrated.GAS.Config.GASConfigTable",
+            "line": 5
+          },
+          {
+            "name": "ObFramework.Integrated.GAS.Config.GASConfigException",
+            "line": 12
+          }
+        ]
+      },
+      {
         "source": "Framework/Integrated/GAS/Config/GASConfigLibrary.cs",
         "module": "Integrated/GAS/Config",
-        "sha256": "441e59ddb7935d0fa57c5e0fa5b2318aba50290547dad37ba0cae0735012c30f",
+        "sha256": "eaadd1ce4cd9d858b3001b362d15e3e36985fcf044cecbcefdcd748de49d32b3",
         "types": [
           {
             "name": "ObFramework.Integrated.GAS.Config.GASConfigLibrary",
-            "line": 15
+            "line": 17
           },
           {
             "name": "ObFramework.Integrated.GAS.Config.GASConfigLibrary.BehaviorBuilder",
-            "line": 17
+            "line": 19
+          }
+        ]
+      },
+      {
+        "source": "Framework/Integrated/GAS/Config/IGASConfigRegistrar.cs",
+        "module": "Integrated/GAS/Config",
+        "sha256": "95fc0a5b827162bf1742d9fe2ade6613d377423ee6b94c3c25e1b61f69c5a109",
+        "types": [
+          {
+            "name": "ObFramework.Integrated.GAS.Config.IGASConfigRegistrar",
+            "line": 4
           }
         ]
       },
       {
         "source": "Framework/Integrated/GAS/GASPlugin.cs",
         "module": "Integrated/GAS",
-        "sha256": "38a77ef9cb29f2d8d9149ee05e0086ba59d717959af3b5d069c54fe8046adcce",
+        "sha256": "96e13af39950d71447f91f38f737efd1545b8204d202ca364d376908fe9b3e25",
         "types": [
           {
             "name": "ObFramework.Integrated.GAS.GASPlugin",
@@ -904,7 +930,7 @@
       {
         "source": "Framework/Integrated/GAS/GameplayEffect/Components/BaseComponent.cs",
         "module": "Integrated/GAS/GameplayEffect/Components",
-        "sha256": "189e7ca079f1adb935a2cc46b8a43fde8135881705855ebbe1fccbfcd29e29c9",
+        "sha256": "52a92d96e776f1df1001e71282d3fdc49dab9f13ad106a74b3bd01d02f51d139",
         "types": [
           {
             "name": "ObFramework.Integrated.GAS.GameplayEffect.Components.BaseComponent",
@@ -1036,7 +1062,7 @@
       {
         "source": "Framework/Integrated/GAS/GameplayEffect/GameplayEffect.cs",
         "module": "Integrated/GAS/GameplayEffect",
-        "sha256": "6f16dcc4f747fc003c68ca9d50400660dcae60667cdc2bdd68f9bc7de6d48e2c",
+        "sha256": "3cbb6ff69bdcb20d973d616b9372c7f92fd6c97b4c9c1b094757ef887e56a577",
         "types": [
           {
             "name": "ObFramework.Integrated.GAS.GameplayEffect.GameplayEffect",
@@ -2942,7 +2968,7 @@
       {
         "source": "ObFramework.Cli/Commands/Config/Modules/LubanSetupConfig.cs",
         "module": "Commands/Config/Modules",
-        "sha256": "b90cceecd57acc8d3cdbc896d1800514efa74ae19059e3c7bd8ed638120a5407",
+        "sha256": "54592e198b0e02ba3e578225049ece3afef37f003ac9fd7a7582fc26277c755b",
         "types": [
           {
             "name": "ObFramework.Cli.Commands.Config.Modules.LubanSetupConfig",
@@ -3089,7 +3115,7 @@
       {
         "source": "ObFramework.Cli/Commands/Init/GasStarter.cs",
         "module": "Commands/Init",
-        "sha256": "3261724d325491d13f1bd3324d2c8fe597769d276c9646988f8bf30fefdb79ce",
+        "sha256": "0c7a590db1a3307abc0cb59f1cf238bfe7429ab73d01801119e3b74319df2748",
         "types": []
       },
       {
@@ -3185,15 +3211,21 @@
         ]
       },
       {
+        "source": "ObFramework.Cli/Commands/Table/GasRegistrarAssembly.cs",
+        "module": "Commands/Table",
+        "sha256": "15f58414c22741e093b63dbf5a9e40207756635b89a022da33f4c70e47e622e3",
+        "types": []
+      },
+      {
         "source": "ObFramework.Cli/Commands/Table/GasTableExport.cs",
         "module": "Commands/Table",
-        "sha256": "99af2a08fe0badf7bcd9487154032601a921833fa7daddd80a3b0d737e8234a7",
+        "sha256": "069f0a491836584c23e712515567ba84992c2ea6c64c4eb1cfb684a61ad3cdcf",
         "types": []
       },
       {
         "source": "ObFramework.Cli/Commands/Table/LubanRunner.cs",
         "module": "Commands/Table",
-        "sha256": "09647f455fcc419bccb53eee4aabc5ee057c16767a68f3df7a53379ec88bf08a",
+        "sha256": "1067d27b5722e6afde53383d1c2a6fb30075f84eb343fd92d06e79530604fd61",
         "types": []
       },
       {

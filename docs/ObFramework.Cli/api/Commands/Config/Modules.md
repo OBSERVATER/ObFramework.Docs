@@ -31,6 +31,7 @@ public sealed class LubanSetupConfig
     [SetupPath] public string CodeOutputRoot { get; set; };
     [SetupPath] public string DataOutputRoot { get; set; };
     [SetupPath(AllowEmpty = true)] public string GasConfPath { get; set; };
+    [SetupPath(AllowEmpty = true)] public string GasRegistrationAssembly { get; set; };
     public string Target { get; set; };
 ```
 
