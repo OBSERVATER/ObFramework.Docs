@@ -11,9 +11,9 @@ UnrealSharp application hosting, frame dispatch, UObject resources and paired UM
 
 ## Install in an Unreal project
 
-Use the UE 5.8 project and UnrealSharp build supported by the adapter package. Build the plugin under `Plugins/UnrealSharp` and install the .NET 10 SDK. Run `ob init --engine unreal --root <PROJECT>` to install the package and create an editable launcher. See [the CLI guide](../ObFramework.Cli/Commands/Init.md#unrealsharp-prerequisites-and-installed-files) for source and version options.
+Use a UE 5.8 project with Git, the .NET 10 SDK and the platform's Unreal C++ build tools. Run `ob init --engine unreal --root <PROJECT>` to prepare the UnrealSharp plugin, compile the adapter and create an editable launcher. See [the CLI guide](../ObFramework.Cli/Commands/Init.md#unrealsharp-prerequisites-and-installed-files) for source and version options.
 
-The package supplies the adapter assembly and the common `ObFramework.Generator` Roslyn analyzer. UnrealSharp loads the adapter using `ObFramework.LoadOrder.json` from the managed output before loading the game assembly. The project's UnrealSharp plugin supplies Unreal reflection and glue generation.
+The package supplies the adapter source and the common `ObFramework.Generator` Roslyn analyzer. The game build compiles the adapter as a separate assembly against the game's UnrealSharp plugin. UnrealSharp loads the adapter using `ObFramework.LoadOrder.json` from the managed output before loading the game assembly. The project's UnrealSharp plugin supplies Unreal reflection and glue generation.
 
 Initialization also creates the shared business application and an engine-independent .NET test scaffold. See [the business test workflow](../ObFramework.Cli/Commands/Init.md#unrealsharp-and-godot-business-tests).
 
@@ -33,11 +33,11 @@ $version = "0.1.0-preview.1"
 $feed = "D:/LocalFeed"
 dotnet pack ObFramework.csproj -c Release -p:Version=$version -o $feed
 dotnet pack ../ObFramework.Adapter.UnrealSharp/ObFramework.Adapter.UnrealSharp.csproj -c Release `
-  -p:Version=$version -p:UnrealSharpPluginDir="D:/Games/MyGame/Plugins/UnrealSharp" -o $feed
+  -p:Version=$version -p:PackUnrealSharpSources=true -o $feed
 dotnet pack ../ObFramework.Cli/ObFramework.Cli.csproj -c Release -p:Version=$version -o $feed
 ```
 
-The adapter package includes an exact dependency on the same `ObFramework` version. Use a package built against the UnrealSharp generation in your target project.
+The adapter package includes an exact dependency on the same `ObFramework` version. The source package can be packed without an Unreal Engine installation. The game build supplies the required UnrealSharp bindings.
 
 ## Runtime model
 

@@ -15,13 +15,13 @@ ob init [--root <DIR>] [--engine <ENGINE>]
 |---|---|
 | `--root` | Defaults to the current directory; converted to an absolute path. |
 | `--engine` | `auto` by default; accepts `unity`, `godot`, `unreal`, or `unrealsharp`. |
-| `--package-version` | Selects the adapter package version. A new installation defaults to the CLI informational version without build metadata. UnrealSharp initialization preserves an existing package reference unless this option is supplied. |
+| `--package-version` | Selects the adapter package version. A new installation defaults to the CLI informational version without build metadata. UnrealSharp initialization updates both managed projects to the selected version, including legacy adapter references. |
 | `--source` | Additional NuGet feed. Relative filesystem paths are resolved against the working directory. |
-| `--skip-packages` | Skips framework NuGet installation. The business test scaffold is still generated. With Unity Addressables selected, UPM configuration and integration source deployment still run. |
+| `--skip-packages` | Skips framework NuGet installation and UnrealSharp installation and compilation. The business test scaffold is still generated. With Unity Addressables selected, UPM configuration and integration source deployment still run. |
 | `--skip-download` | Skips Luban installation; other steps still run. A network failure during the Luban download also lets initialization continue and records the skip. |
 | `--gas` | Creates the Luban GAS starter workbooks and schema. Existing workbooks are preserved. |
 | `--resources` | Unity resource backend, either `addressables` or `custom`. |
-| `--unreal-engine` | Unreal Engine installation directory used to locate AutomationTool. |
+| `--unreal-engine` | Unreal Engine installation directory used to locate UnrealBuildTool and AutomationTool. |
 | `--unreal-csproj` | Selects the game `.csproj` when several eligible projects exist in the UnrealSharp script directory. |
 | `--non-interactive` | Requires `--root`. Omitting `--engine` selects `auto` for that root. Uses defaults for other omitted options. |
 
@@ -39,13 +39,13 @@ Auto detection looks first for Unity `Assets/` plus `ProjectSettings/`, then `pr
 
 ## UnrealSharp prerequisites and installed files
 
-Use the Unreal Engine 5.8 project and UnrealSharp build supported by the adapter package. Install and build UnrealSharp in the game's `Plugins/UnrealSharp` directory first, and install the .NET 10 SDK. Run initialization before opening Unreal Editor so a cold start can pick up the new assembly.
+Install Unreal Engine 5.8, Git, the .NET 10 SDK and the platform's Unreal C++ build tools. Close Unreal Editor before initializing. Init preserves an existing UnrealSharp checkout at `Plugins/UnrealSharp`. If the plugin is missing, init clones the default branch of the official UnrealSharp repository. If the required binaries are missing, it invokes UnrealBuildTool to build the plugin and generate the managed bindings.
 
 ```powershell
 ob init --engine unreal --root "D:/Games/MyGame"
 ```
 
-Initialization selects the managed game project in the plugin's script directory. If none exists, UnrealSharp's `GenerateProject` AutomationTool command creates a project named `Managed<UnrealProjectName>`. Init adds `ObFramework.Adapter.UnrealSharp` as a `PackageReference` and invokes UnrealSharp's managed build to produce `Binaries/Managed/net10.0` and its load-order files. The package supplies the adapter assembly, the Roslyn analyzer and the separate adapter load order. Re-running init preserves the existing launcher source. For a local package feed, supply `--source <FEED>` and `--package-version <VERSION>`.
+Initialization selects the managed game project in the plugin's script directory. If none exists, UnrealSharp's `GenerateProject` AutomationTool command creates a project named `Managed<UnrealProjectName>`. Init creates an adapter project under `ObFramework/` and references it from the game project. The matching `ObFramework.Adapter.UnrealSharp` source package supplies the adapter C# files, the Roslyn analyzer and the separate load order. UnrealSharp's managed build compiles the adapter using the project's plugin bindings and publishes it to `Binaries/Managed/net10.0`. Re-running init preserves the existing launcher source. For a local package feed, supply `--source <FEED>` and `--package-version <VERSION>`.
 
 In Unreal Editor, place the generated `AObFrameworkLauncher` actor in the startup map. Use [the UnrealSharp guide](../../ObFramework.Adapter.UnrealSharp/README.md) to compose game plugins and author the UMG assets.
 

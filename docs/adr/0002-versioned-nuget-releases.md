@@ -11,11 +11,7 @@ git push origin master
 
 Put exactly one `Release-As` trailer at the end of the commit message. Use a three-part version, optionally with a lowercase prerelease suffix such as `-preview.3`. A suffix produces a GitHub prerelease. When squash merging, put the trailer in the final squash commit message. If one push includes several commits, its tip is the commit eligible for publication.
 
-GitHub Actions runs the managed tests for pushes to `master` and pull requests targeting it. For a release, the hosted runner obtains the Unity 2022.3.58 compile references and packs the runtime, CLI, Unity adapter and Godot adapter. A separate Windows runner packs the UnrealSharp adapter from the same commit. GitHub Actions verifies all five packages before attaching them to a draft Release. The Release becomes public after all five uploads succeed. Rerun a failed workflow to retry the draft. A complete published release for the same commit is left intact. An existing version tag on a different commit blocks publication.
-
-## Prepare the UnrealSharp release runner
-
-Register a Windows x64 self-hosted runner for this repository with the `unrealsharp` label. On that runner, check out the UnrealSharp commit specified as `UNREALSHARP_REVISION` in `ci.yml` and build the plugin with a UE 5.8 C++ project. Set the `UNREALSHARP_PLUGIN_DIR` repository variable to the plugin directory on the runner. The directory must contain the Git checkout and the built `Binaries/Managed` references. Build those references again whenever the workflow updates the pinned revision.
+GitHub Actions runs the managed tests for pushes to `master` and pull requests targeting it. For a release, the hosted runner obtains the Unity 2022.3.58 compile references and packs the runtime, CLI and all three engine adapters. The UnrealSharp artifact contains adapter source and build assets that compile against UnrealSharp in the game project. GitHub Actions verifies all five packages before attaching them to a draft Release. The Release becomes public after all five uploads succeed. Rerun a failed workflow to retry the draft. A complete published release for the same commit is left intact. An existing version tag on a different commit blocks publication.
 
 ## Maintain API compatibility
 

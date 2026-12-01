@@ -3202,15 +3202,21 @@
         "types": []
       },
       {
+        "source": "ObFramework.Cli/Commands/Init/UnrealAdapterProject.cs",
+        "module": "Commands/Init",
+        "sha256": "0229245a3b3a3bc6737bd3cb6eef494b34d3f35d99811ab9c5996b2848fa25be",
+        "types": []
+      },
+      {
         "source": "ObFramework.Cli/Commands/Init/UnrealGameProject.cs",
         "module": "Commands/Init",
-        "sha256": "03b6ecf14fd190b8b96d4b3fb60ecf75d056a8e37dbeb34a0d4ebd5e4bbd5221",
+        "sha256": "80c0a258056f3be1d30b22cc34d91df0a6f7785b3717211ad242f7662ac5210a",
         "types": []
       },
       {
         "source": "ObFramework.Cli/Commands/Init/UnrealInitStep.cs",
         "module": "Commands/Init",
-        "sha256": "96fb839eed0e1b09fc86856a47612cf3494c9032b9334e44bf0f060860f3fdde",
+        "sha256": "4fc74c9ed346d7560b960b9334575e97803ec055370d0ed373040244d14fa854",
         "types": []
       },
       {
@@ -3453,7 +3459,7 @@
       {
         "source": "ObFramework.Cli/Unity/ToolProcess.cs",
         "module": "Unity",
-        "sha256": "8bbcfe7f4836b9204028a3fd1b9a2e2246451f436e9481fd855990f6b8f2e428",
+        "sha256": "55bf534ecaa82cfda057cf1f3dacfab9ddaaef22f1cd432192ec6771a1243a76",
         "types": []
       },
       {
