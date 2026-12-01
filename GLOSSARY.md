@@ -10,7 +10,7 @@ _Avoid_: request-driven refresh cache.
 ## Releases
 
 **ObFramework release**
-A set of runtime, CLI and Unity adapter packages built from the same source revision and published together under a single version.
+The runtime, CLI, Unity adapter, Godot adapter and UnrealSharp adapter built from the same source revision and published together under a single version.
 
 **Release request**
 A maintainer's declaration of the exact version to publish from a specific source revision.
