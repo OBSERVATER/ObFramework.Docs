@@ -112,17 +112,19 @@ public interface IUIWindow : IController
 
 ## Integrated/UI/UIBindingDispatch.cs
 
-[Source](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/Framework/Integrated/UI/UIBindingDispatch.cs)
+`Framework/Integrated/UI/UIBindingDispatch.cs` (source checkout)
 
 ### ObFramework.Integrated.UI.UIBindingDispatch
 
-Declared at [line 12](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/Framework/Integrated/UI/UIBindingDispatch.cs#L12).
+Declared at `Framework/Integrated/UI/UIBindingDispatch.cs:14` (source checkout).
 
 ```csharp
 public static class UIBindingDispatch
     public static bool IsMainThread { get; };
     public static void ConfigureMainThread(int mainThreadId, Action<Action>? post);
     public static void Post(Action action);
+    public static void Send(AUIView view, ACommand command, Action<Exception> report);
+    public static async Task SendAsync(AUIView view, AAsyncCommand command, Action<Exception> report);
 ```
 
 ## Integrated/UI/UICommand.cs

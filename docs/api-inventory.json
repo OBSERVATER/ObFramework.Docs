@@ -1484,11 +1484,11 @@
       {
         "source": "Framework/Integrated/UI/UIBindingDispatch.cs",
         "module": "Integrated/UI",
-        "sha256": "73f9a61a8036ee1ee1263a4d351c66a1c55fe320a4b97ad957f2e1857f58a830",
+        "sha256": "afaacf4e9c4cce49199ac587363c7d67ca39fdff04b04cd47e7841293f65d90f",
         "types": [
           {
             "name": "ObFramework.Integrated.UI.UIBindingDispatch",
-            "line": 12
+            "line": 14
           }
         ]
       },
@@ -1581,6 +1581,29 @@
           {
             "name": "ObFramework.Integrated.ViewBinding.IGeneratedViewBinding\u003Cout TView\u003E",
             "line": 7
+          }
+        ]
+      },
+      {
+        "source": "Framework/Integrated/ViewBinding/UIBindingAttributes.cs",
+        "module": "Integrated/ViewBinding",
+        "sha256": "eaeb79f32898acfb476c6b7313a45e54e9b89b3d1e182f55ad3f81da0e7ee6b3",
+        "types": [
+          {
+            "name": "ObFramework.Integrated.UI.Controls.UIBindMode",
+            "line": 6
+          },
+          {
+            "name": "ObFramework.Integrated.UI.Controls.UIBindDataAttribute",
+            "line": 13
+          },
+          {
+            "name": "ObFramework.Integrated.UI.Controls.UIBindCommandAttribute",
+            "line": 25
+          },
+          {
+            "name": "ObFramework.Integrated.UI.Controls.IGeneratedUIBinding",
+            "line": 35
           }
         ]
       },
@@ -2742,7 +2765,7 @@
       {
         "source": "ObFramework.Adapter.Godot/EditorDeploy/ObfGodotEditor.cs",
         "module": "EditorDeploy",
-        "sha256": "af51d0fab08d8927727ebe955b3d3fb7fd1b8912ec98a7cd4b3e65539137b8a0",
+        "sha256": "4a247143772eaa2460c9a266cb1abacd29ce01d2abd33aa63a898890c6a24f87",
         "types": []
       },
       {
@@ -2790,15 +2813,26 @@
         ]
       },
       {
+        "source": "ObFramework.Adapter.Godot/ViewBinding/GeneratedUIBindingRuntime.cs",
+        "module": "ViewBinding",
+        "sha256": "a3b8fb61304bfb6053f420098589ad8684b08111f64ea5bb576cbe1617c2eb36",
+        "types": [
+          {
+            "name": "ObFramework.Adapter.Godot.ViewBinding.GeneratedUIBindingRuntime",
+            "line": 9
+          }
+        ]
+      },
+      {
         "source": "ObFramework.Adapter.Godot/ViewBinding/GodotViewBindings.cs",
         "module": "ViewBinding",
-        "sha256": "f8b975b598ce469dc3c3a35925ddc305676daee39130431ce8bc57d10a7bfdc2",
+        "sha256": "6aab2dee76f1a5faf3a9c6e6167eb4bbed9fd188d8de41de028a1b15b9d66e18",
         "types": []
       },
       {
         "source": "ObFramework.Adapter.Godot/ViewBinding/ViewBinding.cs",
         "module": "ViewBinding",
-        "sha256": "4f420a549978e16ad3b23fb62422fb27961ecc0042c35da52e440737394b70c4",
+        "sha256": "d3c486083daf957a4f78e7fc1b8323842c3eb7da607b38196abe3ea272277767",
         "types": []
       }
     ]
@@ -2878,6 +2912,17 @@
         ]
       },
       {
+        "source": "ObFramework.Adapter.UnrealSharp/UI/GeneratedUIBindingRuntime.cs",
+        "module": "UI",
+        "sha256": "f356b2641b794137cd1064d1c2049a31a684600a9fb661b520696745802cabb1",
+        "types": [
+          {
+            "name": "ObFramework.Adapter.UnrealSharp.UI.GeneratedUIBindingRuntime",
+            "line": 13
+          }
+        ]
+      },
+      {
         "source": "ObFramework.Adapter.UnrealSharp/UI/UIRoot.cs",
         "module": "UI",
         "sha256": "e7f342eefae2ea489e257c407c2a761f0c401719d83d35c82db7a169016dee5a",
@@ -2900,13 +2945,24 @@
         ]
       },
       {
+        "source": "ObFramework.Adapter.UnrealSharp/UI/UObFrameworkUIBindingRelay.cs",
+        "module": "UI",
+        "sha256": "b13841a1887233c473c56e7e9f69586719db60b93541a0fe9142e07f7efa5882",
+        "types": [
+          {
+            "name": "ObFramework.UMG.UObFrameworkUIBindingRelay",
+            "line": 10
+          }
+        ]
+      },
+      {
         "source": "ObFramework.Adapter.UnrealSharp/UI/UnrealUIAdapter.cs",
         "module": "UI",
-        "sha256": "b07e7279b760ca582087dd302a2911456860c340e1dc23571efe5b942d41eb51",
+        "sha256": "69ff28bd9b5c1a7a3231c726881a494377495bf02802cf84a0b2b085bce5180b",
         "types": [
           {
             "name": "ObFramework.Adapter.UnrealSharp.UI.UnrealUIAdapter",
-            "line": 41
+            "line": 44
           }
         ]
       }
@@ -3138,7 +3194,7 @@
       {
         "source": "ObFramework.Cli/Commands/Init/GodotTestInitStep.cs",
         "module": "Commands/Init",
-        "sha256": "2ae1e45c86768e568f646555c693f4b9449e23ccc3da1d89cf2950eb30269f11",
+        "sha256": "bd6510068988de30a465785a5b680cdfb9127d151ee6852b419a4b7b3e3119a0",
         "types": []
       },
       {
@@ -3839,13 +3895,13 @@
       {
         "source": "ObFramework.Generator.Unity/UIBindingEmitter.cs",
         "module": "",
-        "sha256": "feaea20c7b0aa9e8c40ac19f7a5e47f9e60aa258bbc33b42c8de7bdbda6a1d45",
+        "sha256": "a65c446f3a98cd9e1ff8349c7bc81f221fcf901338b66db460fd7150543aba53",
         "types": []
       },
       {
         "source": "ObFramework.Generator.Unity/UIBindingSupport.cs",
         "module": "",
-        "sha256": "646f71a468895eeb7977da1c8d57652b272c11cfa8b056e59d653651e2ed4ad2",
+        "sha256": "f581fae27fefdfba2d80f7ffc074bc6ff65776d75d126c17f6ea2483370ed5d3",
         "types": []
       },
       {

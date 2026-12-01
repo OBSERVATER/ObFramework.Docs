@@ -1,6 +1,6 @@
 # UnrealSharp UMG UI
 
-`UnrealUIAdapter` pairs a native `UUserWidget`/`IUIWindow` with a business `AUIView`. Each View requires an explicit registration factory and widget-class resource path. Registration does not scan assemblies, read `setup.json` or cook/load assets in advance.
+`UnrealUIAdapter` pairs a native `UUserWidget`/`IUIWindow` with a business `AUIView`. Register the Widget Blueprint path. The window can use a generated View constructor or an explicit registration factory. Registration does not scan assemblies, read `setup.json` or cook/load assets in advance.
 
 ## Create the native root
 
@@ -19,8 +19,7 @@ using ObFramework.Integrated.UI;
 
 var adapter = new UnrealUIAdapter(owningPlayerController);
 adapter.Register<ShopView, UShopWindow>(
-    "/Game/UI/ShopView.ShopView_C",
-    architecture => new ShopView());
+    "/Game/UI/ShopView.ShopView_C");
 
 var ui = new UIPlugin(
     adapter,
@@ -46,15 +45,17 @@ using UnrealSharp.UMG;
 
 public sealed class ShopView : AUIView { }
 
-[UClass]
-public partial class UShopWindow : UUserWidget, IUIWindow
+public interface IShopDisplay { }
+
+[UClass, ObFramework.Integrated.ViewBinding.BindView(typeof(ShopView), typeof(IShopDisplay))]
+public partial class UShopWindow : UUserWidget, IUIWindow, IShopDisplay
 {
     public IArchitecture GetArchitecture() => GameArchitecture.Interface;
     public EUILevel Level => EUILevel.Common;
 }
 ```
 
-Derive the widget Blueprint from `UShopWindow`. Create its UMG asset and wire the application's rendering and native subscriptions explicitly.
+Derive the widget Blueprint from `UShopWindow`. Assign the typed control fields from the Widget Blueprint tree before opening the window.
 
 ## Pair construction and ownership
 
@@ -67,3 +68,13 @@ The adapter is the binding owner: `Release` removes the widget from its parent, 
 After startup, use `architecture.GetPlugin<UIPlugin>().OpenAsync<ShopView>()` and close the returned View through the same plugin. A destroyed widget cannot be reopened. Cancellation checks do not promise immediate cancellation of Unreal's underlying class-load operation.
 
 Sources: [adapter](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/ObFramework.Adapter.UnrealSharp/UI/UnrealUIAdapter.cs), [root](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/ObFramework.Adapter.UnrealSharp/UI/UIRoot.cs), [window base](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/ObFramework.Adapter.UnrealSharp/UI/AUIWindow.cs).
+
+## Generated controls
+
+Import `ObFramework.Integrated.ViewBinding` for `[BindView]` and `ObFramework.Integrated.UI.Controls` for `[UIBindData]` and `[UIBindCommand]`. The adapter NuGet package supplies both the business and engine analyzers to the game compilation. With local project references, reference both generator projects as analyzers using `OutputItemType="Analyzer"` and `ReferenceOutputAssembly="false"`.
+
+Declare the window and business View as partial classes. Set the native control fields before opening the window. Opening refreshes the controls and subscribes to input. Closing suspends the bindings, reopening reads the current View state, and release detaches the View. A display field accepts an optional composite `Format`. Use `Mode = UIBindMode.TwoWay` on editable controls to write changes back. Bind buttons to a nested UI command with `[UIBindCommand(nameof(ShopView.BuyCommand))]`.
+
+Supported controls include UTextBlock, UEditableTextBox, UButton, UCheckBox and USlider.
+
+URichTextBlock supports formatted display. UEditableText, UMultiLineEditableText and UMultiLineEditableTextBox support two-way editing and dispatches its command on text commit. A visible window enables its business View and registers its implemented frame tick interfaces. Closing or releasing the window disables the View and unregisters those ticks. A field binding on a native controller without a class-level `[BindView]` reports OBFU106 at compile time.

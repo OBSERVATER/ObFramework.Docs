@@ -4,11 +4,11 @@
 
 ## ThirdParty/VCotainer/Diagnostics/DiagnosticsCollector.cs
 
-[Source](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/Framework/ThirdParty/VCotainer/Diagnostics/DiagnosticsCollector.cs)
+`Framework/ThirdParty/VCotainer/Diagnostics/DiagnosticsCollector.cs` (source checkout)
 
 ### VContainer.Diagnostics.DiagnosticsCollector
 
-Declared at [line 9](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/Framework/ThirdParty/VCotainer/Diagnostics/DiagnosticsCollector.cs#L9).
+Declared at `Framework/ThirdParty/VCotainer/Diagnostics/DiagnosticsCollector.cs:9` (source checkout).
 
 ```csharp
 public sealed class DiagnosticsCollector

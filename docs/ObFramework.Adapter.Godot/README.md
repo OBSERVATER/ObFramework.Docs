@@ -23,7 +23,7 @@ Use `ob init --engine godot` to generate a shared business application and an en
 
 ## Runtime boundaries
 
-One `GodotRuntimeHost` lives under the SceneTree root and owns a `PluginApplication`. UI uses explicit View/window/resource registrations and explicit factories. This adapter currently has no generated Godot ViewBinding/control subscription layer equivalent to Unity's; implement native control wiring in the consuming application while retaining the engine-independent business View contract.
+One `GodotRuntimeHost` lives under the SceneTree root and owns a `PluginApplication`. Godot windows use generated View construction, control data binding and command subscriptions. See the [UI guide](UI/README.md).
 
 `GodotDiagnostics.Create()` configures Serilog output under the Godot user-data `Logs` directory, using Information in debug builds and Warning otherwise. Include the returned plugin in your manifest if required.
 

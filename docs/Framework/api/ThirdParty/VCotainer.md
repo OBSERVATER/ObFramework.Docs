@@ -4,11 +4,11 @@
 
 ## ThirdParty/VCotainer/Container.cs
 
-[Source](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/Framework/ThirdParty/VCotainer/Container.cs)
+`Framework/ThirdParty/VCotainer/Container.cs` (source checkout)
 
 ### VContainer.IObjectResolver
 
-Declared at [line 9](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/Framework/ThirdParty/VCotainer/Container.cs#L9).
+Declared at `Framework/ThirdParty/VCotainer/Container.cs:9` (source checkout).
 
 ```csharp
 public interface IObjectResolver : IDisposable
@@ -24,7 +24,7 @@ public interface IObjectResolver : IDisposable
 
 ### VContainer.IScopedObjectResolver
 
-Declared at [line 45](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/Framework/ThirdParty/VCotainer/Container.cs#L45).
+Declared at `Framework/ThirdParty/VCotainer/Container.cs:45` (source checkout).
 
 ```csharp
 public interface IScopedObjectResolver : IObjectResolver
@@ -34,7 +34,7 @@ public interface IScopedObjectResolver : IObjectResolver
 
 ### VContainer.Lifetime
 
-Declared at [line 51](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/Framework/ThirdParty/VCotainer/Container.cs#L51).
+Declared at `Framework/ThirdParty/VCotainer/Container.cs:51` (source checkout).
 
 ```csharp
 public enum Lifetime
@@ -45,7 +45,7 @@ public enum Lifetime
 
 ### VContainer.ScopedContainer
 
-Declared at [line 58](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/Framework/ThirdParty/VCotainer/Container.cs#L58).
+Declared at `Framework/ThirdParty/VCotainer/Container.cs:58` (source checkout).
 
 ```csharp
 public sealed class ScopedContainer : IScopedObjectResolver
@@ -64,7 +64,7 @@ public sealed class ScopedContainer : IScopedObjectResolver
 
 ### VContainer.Container
 
-Declared at [line 204](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/Framework/ThirdParty/VCotainer/Container.cs#L204).
+Declared at `Framework/ThirdParty/VCotainer/Container.cs:204` (source checkout).
 
 ```csharp
 public sealed class Container : IObjectResolver

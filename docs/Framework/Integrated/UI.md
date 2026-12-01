@@ -1,6 +1,6 @@
 # Business Views and native windows
 
-[UI API](../api/Integrated/UI.md) · [View source](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/Framework/Integrated/UI/AUIView.cs) · [Manager source](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/Framework/Integrated/UI/UIManager.cs)
+[UI API](../api/Integrated/UI.md) 路 [View source](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/Framework/Integrated/UI/AUIView.cs) 路 [Manager source](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/Framework/Integrated/UI/UIManager.cs)
 
 `AUIView` holds engine-independent business state and lifecycle. An engine VC implements `IUIWindow` and owns rendering objects. `IUIAdapter` creates a `UIViewInstance` pair, shows/hides it and releases it. Register pairs explicitly with the adapter's `UIViewRegistry`; runtime registration does not scan assemblies, read setup.json or preload resources.
 
@@ -18,7 +18,7 @@ Use C# attributes for repetitive property notifications, UI command wrappers and
 | `[UIBindData]` (Unity) | Bind native control data to View properties; default to OneWay for display |
 | `[UIBindCommand]` (Unity) | Bind native input to a generated nested UI command type |
 
-The business attributes require `ObFramework.Generator`; the Unity-specific attributes additionally require `ObFramework.Generator.Unity`. Declare generated classes `partial`. Unity control fields still need their native references assigned in the Inspector. Godot/UnrealSharp adapters do not gain Unity-generated binding from these attributes; use their adapter-specific wiring.
+The business attributes require `ObFramework.Generator`; the Unity-specific attributes additionally require `ObFramework.Generator.Unity`. Declare generated classes `partial`. Unity control fields still need their native references assigned in the Inspector. Godot and UnrealSharp provide the equivalent field attributes in `ObFramework.Integrated.UI.Controls` and ship their engine-specific generator with the adapter package.
 
 This View uses the complete `CountChanged`, `IncrementCount`, `ReadCount` and `CounterGame` definitions in [architecture conventions](../Core/Conventions.md#commands-and-queries). Include those types and the business generator in the consuming project. Bind the View to its initialized Architecture through the engine binding layer before opening it:
 

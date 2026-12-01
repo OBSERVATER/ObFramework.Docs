@@ -41,7 +41,7 @@ The adapter package includes an exact dependency on the same `ObFramework` versi
 
 ## Runtime model
 
-`AGameLauncher.BeginPlay()` starts one application through `UObFrameworkSubsystem`, a tickable GameInstance subsystem. Business Views remain engine-independent. `UnrealUIAdapter` uses explicit factories and owns View disposal; this project currently has no generated UnrealSharp ViewBinding/control-subscription layer equivalent to Unity's.
+`AGameLauncher.BeginPlay()` starts one application through `UObFrameworkSubsystem`, a tickable GameInstance subsystem. Business Views remain engine-independent. UMG windows use generated View construction, control data binding and command subscriptions. See the [UI guide](UI/README.md).
 
 ## Verification limits
 

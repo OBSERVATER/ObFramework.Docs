@@ -140,11 +140,11 @@ public sealed class EditorDiagnostic
 
 ## EditorFrameworkNames.cs
 
-[Source](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/ObFramework.Adapter.Unity/EditorDeploy/Core/EditorFrameworkNames.cs)
+`ObFramework.Adapter.Unity/EditorDeploy/Core/EditorFrameworkNames.cs` (source checkout)
 
 ### ObFramework.Editor.Core.EditorFrameworkNames
 
-Declared at [line 9](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/ObFramework.Adapter.Unity/EditorDeploy/Core/EditorFrameworkNames.cs#L9).
+Declared at `ObFramework.Adapter.Unity/EditorDeploy/Core/EditorFrameworkNames.cs:9` (source checkout).
 
 ```csharp
 public static class EditorFrameworkNames
@@ -155,7 +155,7 @@ public static class EditorFrameworkNames
     public const string IUIData = "ObFramework.Integrated.UI.IUIData";
     public const string ObservablePropertyAttribute = "ObFramework.Integrated.UI.ObservableProperty";
     public const string RelayCommandAttribute = "ObFramework.Integrated.UI.RelayCommand";
-    public const string BindViewAttribute = "ObFramework.Adapter.Unity.ViewBinding.BindView";
+    public const string BindViewAttribute = "ObFramework.Integrated.ViewBinding.BindView";
     public const string UIBindDataAttribute = "ObFramework.Adapter.Unity.ViewBinding.UIBindData";
     public const string UIBindCommandAttribute = "ObFramework.Adapter.Unity.ViewBinding.UIBindCommand";
     public const string UIBindMode = "ObFramework.Adapter.Unity.ViewBinding.UIBindMode";

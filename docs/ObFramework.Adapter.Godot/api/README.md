@@ -10,3 +10,4 @@ Public and protected declarations (including implicit interface members and enum
 - [Diagnostics](Diagnostics.md)
 - [Resource](Resource.md)
 - [UI](UI.md)
+- [ViewBinding](ViewBinding.md)

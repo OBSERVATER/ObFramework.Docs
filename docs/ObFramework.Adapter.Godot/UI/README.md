@@ -1,6 +1,6 @@
 # Godot UI scenes
 
-`GodotUIAdapter` pairs one native `Control` window with one engine-independent `AUIView`. Register each pair explicitly with a `PackedScene` key and a factory. The adapter never scans assemblies, preloads scenes or reads `setup.json` at runtime.
+`GodotUIAdapter` pairs one native `Control` window with one engine-independent `AUIView`. Register each pair explicitly with a `PackedScene` key. The adapter never scans assemblies, preloads scenes or reads `setup.json` at runtime.
 
 ## Compose a UI plugin
 
@@ -15,15 +15,14 @@ using ObFramework.Integrated.UI;
 
 var resources = ResourcePlugin.Create(new GodotAssetAdapter());
 var ui = new UIPlugin(
-    assets => new GodotUIAdapter(assets),
+    assets => new GodotUIAdapter(assets, new UIViewRegistry()),
     initialize: (adapter, ct) =>
     {
         ct.ThrowIfCancellationRequested();
         var godotUi = (GodotUIAdapter)adapter;
         godotUi.Root = UIRoot.Ensure(applicationTree);
         godotUi.Register<ShopView, ShopWindow>(
-            "res://UI/ShopView.tscn",
-            architecture => new ShopView());
+            "res://UI/ShopView.tscn");
         return Task.CompletedTask;
     });
 // Return resources, ui and the application's other plugins from CreatePlugins().
@@ -51,20 +50,20 @@ public sealed class ShopView : AUIView
     }
 }
 
-public partial class ShopWindow : AUIWindow
+public interface IShopDisplay { }
+
+[ObFramework.Integrated.ViewBinding.BindView(typeof(ShopView), typeof(IShopDisplay))]
+public partial class ShopWindow : AUIWindow, IShopDisplay
 {
+    [Godot.Export, ObFramework.Integrated.UI.Controls.UIBindData(nameof(ShopView.Title))]
+    private Godot.Label _title = null!;
+
     public override IArchitecture GetArchitecture() => GameArchitecture.Interface;
     public override EUILevel Level => EUILevel.Common;
 }
 ```
 
-Save a scene with `ShopWindow` on its root `Control` at the registered path. Native control subscriptions/rendering are application code in this adapter; the declaration above establishes the pair/lifecycle and does not automatically display `Title`.
-
-## Construction and Architecture
-
-The adapter loads the registered `PackedScene`, instantiates it, verifies the root is a `Control` of the registered window type, hides it and adds it to the target layer. Adding it first lets `_Ready` run before the factory asks the window for Architecture.
-
-The factory uses `adapter.Architecture` when explicitly assigned; otherwise it uses `window.GetArchitecture()`. The returned View must match registration and is attached through `ICanSetArchitecture`. Constructing the adapter before Architecture exists is therefore supported; resolve Architecture when the window is created after startup.
+Save a scene with `ShopWindow` on its root `Control` at the registered path. Assign the label field in the Inspector. The scene-tree binding constructs the View and the UI manager drives its open and close lifecycle.
 
 ## Open, close and release
 
@@ -76,8 +75,18 @@ var view = await ui.OpenAsync<ShopView>();
 ui.Close(view);
 ```
 
-`UIManager` calls business initialization/open/close. The adapter only reparents, brings forward, shows/hides or queues the native Control for deletion. `Release` returns the `PackedScene` resource handle and disposes the business View exactly once, even when native-node cleanup fails. Until a Godot generated binding layer exists, this adapter is the binding owner; avoid a second disposal/lifecycle-forwarding path on the Control.
+`UIManager` calls business initialization/open/close. The adapter only reparents, brings forward, shows/hides or queues the native Control for deletion. `Release` returns the `PackedScene` resource handle and disposes the business View exactly once, even when native-node cleanup fails. The scene-tree binding releases its View when the node is removed.
 
 Failed construction cleans up the View, native node and resource handle. Calling `Open` on a released/freed native window throws `ObjectDisposedException`; closing a native node already queued for deletion is ignored. Always assign `Root` before opening, keep resource keys valid, and release UI before stopping its resource plugin.
 
 Sources: [adapter](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/ObFramework.Adapter.Godot/UI/GodotUIAdapter.cs), [window](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/ObFramework.Adapter.Godot/UI/AUIWindow.cs), [root](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/ObFramework.Adapter.Godot/UI/UIRoot.cs).
+
+## Generated controls
+
+Import `ObFramework.Integrated.ViewBinding` for `[BindView]` and `ObFramework.Integrated.UI.Controls` for `[UIBindData]` and `[UIBindCommand]`. The adapter NuGet package supplies both the business and engine analyzers to the game compilation. With local project references, reference both generator projects as analyzers using `OutputItemType="Analyzer"` and `ReferenceOutputAssembly="false"`.
+
+Declare the window and business View as partial classes. Set the native control fields before opening the window. Opening refreshes the controls and subscribes to input. Closing suspends the bindings, reopening reads the current View state, and release detaches the View. A display field accepts an optional composite `Format`. Use `Mode = UIBindMode.TwoWay` on editable controls to write changes back. Bind buttons to a nested UI command with `[UIBindCommand(nameof(ShopView.BuyCommand))]`.
+
+Supported controls include Label, LineEdit, Button, CheckBox, CheckButton and Slider.
+
+RichTextLabel supports formatted display. TextEdit supports two-way multiline editing and dispatches its command when focus leaves the control. A field binding on a native controller without a class-level `[BindView]` reports OBFU106 at compile time.

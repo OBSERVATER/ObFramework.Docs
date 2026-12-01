@@ -4,11 +4,11 @@
 
 ## ViewBindingGenerator.cs
 
-[Source](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/ObFramework.Generator.Unity/ViewBindingGenerator.cs)
+`ObFramework.Generator.Unity/ViewBindingGenerator.cs` (source checkout)
 
 ### ObFramework.Generator.Unity.ViewBindingGenerator
 
-Declared at [line 14](https://github.com/OBSERVATER/ObFramework/blob/5471678c694280782ef353e887accd18a03296e8/ObFramework.Generator.Unity/ViewBindingGenerator.cs#L14).
+Declared at `ObFramework.Generator.Unity/ViewBindingGenerator.cs:14` (source checkout).
 
 ```csharp
 [Generator] public sealed class ViewBindingGenerator : IIncrementalGenerator
